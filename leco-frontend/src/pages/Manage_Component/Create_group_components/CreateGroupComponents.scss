@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_left');
+
+// Variables
+$drawer-width: 240px;
+$collapsed-drawer-width: 72px;
+$toolbar-height: 64px;
+$main-content-padding-top: 80px;
+$main-content-side-padding: 16px;
+
+.create-group-components-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+
+  .app-bar {
+    transition: width 0.3s, margin-left 0.3s;
+
+    &.app-bar-open {
+      width: calc(100% - #{$drawer-width});
+      margin-left: #{$drawer-width};
+    }
+
+    &.app-bar-closed {
+      width: calc(100% - #{$collapsed-drawer-width});
+      margin-left: #{$collapsed-drawer-width};
+    }
+
+    .toolbar {
+      min-height: $toolbar-height;
+      padding-left: 16px;
+      padding-right: 16px;
+      display: flex;
+      align-items: center;
+
+      .menu-button {
+        margin-right: 16px;
+      }
+
+      .title {
+        flex-grow: 1;
+        font-weight: 600;
+      }
+
+      .action-buttons {
+        display: flex;
+        align-items: center;
+
+        .notification-button {
+          margin-right: 8px;
+        }
+
+        .profile-button {
+          margin-left: 8px;
+
+          .avatar {
+            width: 32px;
+            height: 32px;
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+
+  .main-content {
+    flex-grow: 1;
+    transition: width 0.3s;
+    padding: $main-content-padding-top $main-content-side-padding $main-content-side-padding !important;
+    min-height: calc(100vh - #{$main-content-padding-top});
+
+    &.main-content-open {
+      width: calc(100% - #{$drawer-width});
+    }
+
+    &.main-content-closed {
+      width: calc(100% - #{$collapsed-drawer-width});
+    }
+
+    // Main Card Styles
+    .create-group-components-card {
+      border-radius: 16px;
+      min-height: calc(100vh - #{$main-content-padding-top} - #{$main-content-side-padding} * 2);
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+      // Header Section
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 24px;
+        min-height: 80px;
+        position: relative;
+
+        .header-left {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+
+          .header-topic {
+            font-weight: 550;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            color: #5a5a5a;
+            letter-spacing: 0.2px;
+            line-height: 1.2;
+          }
+
+          .header-subtitle {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-top: 4px;
+          }
+        }
+
+        .header-right {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          min-width: auto;
+        }
+      }
+
+      // Header Divider
+      .header-divider {
+        border-width: 1px;
+        border-color: #e0e0e0;
+        margin: 0;
+        width: 100%;
+      }
+
+      // Content Section
+      .card-content {
+        flex: 1;
+        padding: 16px 24px;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - #{$main-content-padding-top} - 180px);
+
+        // Main Content Card - SIMPLIFIED FIX
+        .main-content-card {
+          flex: 1;
+          border-radius: 8px;
+          min-height: 500px;
+          width: 100%;
+          overflow: hidden;
+          position: relative;
+
+          .main-content-card-content {
+            width: 100%;
+            height: 500px; // Fixed height
+            padding: 0;
+            position: relative;
+
+            // React Flow wrapper - SIMPLIFIED
+            .react-flow-wrapper {
+              width: 100%;
+              height: 100%;
+              position: relative;
+              
+              // Target React Flow's main container
+              .react-flow__container {
+                width: 100% !important;
+                height: 100% !important;
+                position: relative;
+              }
+              
+              .react-flow__renderer {
+                width: 100% !important;
+                height: 100% !important;
+              }
+              
+              .react-flow__viewport {
+                width: 100% !important;
+                height: 100% !important;
+              }
+              
+              .react-flow__background {
+                width: 100% !important;
+                height: 100% !important;
+              }
+            }
+          }
+        }
+
+        // Section spacing for dividers
+        .section-spacing {
+          padding: 0 8px;
+          margin: 16px 0;
+
+          .content-divider {
+            border-width: 1px;
+            border-color: #e0e0e0;
+            width: 100%;
+          }
+        }
+
+        // Action Buttons Section
+        .action-buttons-section {
+          padding: 0 8px;
+
+          .action-buttons-container {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+
+            .create-button,
+            .cancel-button {
+              min-width: 200px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Profile menu styles
+.profile-menu {
+  .MuiPaper-root {
+    margin-top: 8px;
+    min-width: 120px;
+
+    .MuiMenuItem-root {
+      font-size: 0.875rem;
+      padding: 8px 16px;
+    }
+  }
+}
+
+// Fullscreen styles for React Flow container
+.react-flow-wrapper:fullscreen {
+  background: white !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  
+  .react-flow__container {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  .react-flow__background {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+// Force React Flow to have proper dimensions
+.react-flow__parent {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .create-group-components-container {
+    .app-bar {
+      &.app-bar-open,
+      &.app-bar-closed {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    .main-content {
+      &.main-content-open,
+      &.main-content-closed {
+        width: 100%;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+      }
+
+      .create-group-components-card {
+        .card-header {
+          flex-direction: column;
+          padding: 8px 16px;
+          align-items: flex-start;
+          gap: 12px;
+          min-height: 70px;
+
+          .header-right {
+            width: 100%;
+            justify-content: flex-start;
+          }
+        }
+
+        .header-divider {
+          margin: 0;
+        }
+
+        .card-content {
+          padding: 12px 16px;
+          min-height: calc(100vh - #{$main-content-padding-top} - 150px);
+
+          .main-content-card {
+            min-height: 400px;
+
+            .main-content-card-content {
+              height: 400px; // Adjusted for mobile
+            }
+          }
+
+          .section-spacing {
+            padding: 0 4px;
+            margin: 12px 0;
+          }
+
+          .action-buttons-section {
+            padding: 0 4px;
+
+            .action-buttons-container {
+              flex-direction: column;
+              align-items: stretch;
+              gap: 12px;
+
+              .create-button,
+              .cancel-button {
+                min-width: auto;
+                width: 100%;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animation for smooth transitions
+.app-bar,
+.main-content {
+  transition: all 0.3s ease-in-out;
+}

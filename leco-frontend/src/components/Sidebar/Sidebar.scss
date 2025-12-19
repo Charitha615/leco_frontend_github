@@ -1,0 +1,23 @@
+.drawer-open {
+  width: 240px;
+  transition: width 0.3s;
+}
+
+.drawer-closed {
+  width: 70px;
+  overflow-x: hidden;
+  transition: width 0.3s;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  font-weight: bold;
+  background-color: #fff8e1;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+}

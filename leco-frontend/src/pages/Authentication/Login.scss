@@ -1,0 +1,462 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  position: relative;
+
+  .login-card {
+    width: 100%;
+    max-width: 440px; // Fixed maximum width
+    min-width: 320px; // Minimum width to prevent too much shrinking
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    z-index: 1;
+
+    .card-content {
+      padding: 40px; // Fixed padding that won't change drastically
+      
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+
+        .title {
+          font-weight: 600;
+          color: #333;
+          margin: 0;
+          font-size: 1.85rem; // Fixed font size
+        }
+
+        .logo {
+          width: 70px; // Fixed logo size
+          height: auto;
+        }
+      }
+
+      .login-form {
+        width: 100%;
+
+        .input-group {
+          margin-bottom: 20px; // Consistent spacing
+
+          .label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 13px; // Fixed label size
+          }
+
+          .password-label-container {
+            margin-bottom: 8px;
+          }
+
+          .text-field-container {
+            width: 100%;
+            
+            & > div {
+              width: 100%;
+              margin-bottom: 0;
+            }
+
+            // Placeholder font size
+            input::placeholder {
+              font-size: 0.8rem;
+            }
+          }
+
+          .password-field-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            border: 1.5px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease-in-out;
+            overflow: hidden;
+            height: 48px; // Fixed height
+
+            .input-section {
+              flex: 1;
+              position: relative;
+              
+              .text-field-container {
+                & > div {
+                  margin-bottom: 0;
+                }
+                
+                input {
+                  border: none !important;
+                  box-shadow: none !important;
+                  border-radius: 0 !important;
+                  padding-right: 0.5rem;
+                  height: 46px;
+                  font-size: 14px; // Fixed font size
+
+                  // Placeholder font size
+                  &::placeholder {
+                    font-size: 0.8rem;
+                  }
+                  
+                  &:focus {
+                    border: none !important;
+                    box-shadow: none !important;
+                  }
+                }
+              }
+            }
+
+            .divider-line {
+              width: 1.5px;
+              background-color: #ccc;
+              margin: 6px 0; // Reset margins
+              align-self: stretch;
+              height: 36px; // Fixed height
+              margin-left: auto; // Push divider to the right
+            }
+
+            .forgot-section {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              min-width: 120px; // Fixed minimum width
+              padding: 0 0.5rem; // Increased right padding to move it right
+              background: white;
+              margin-left: auto; // Push forgot password to the right
+
+              .forgot-link {
+                color: #0345B2;
+                text-decoration: none;
+                font-size: 0.8rem; // Fixed font size
+                font-weight: 500;
+                white-space: nowrap;
+
+                &:hover {
+                  text-decoration: underline;
+                }
+              }
+            }
+
+            &:hover {
+              border-color: #999;
+              box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            &:has(input:focus) {
+              border-color: #007bff;
+              box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+            }
+          }
+        }
+
+        .divider {
+          margin: 24px 0; // Consistent spacing
+          border-color: #e0e0e0;
+        }
+
+        .button-wrapper {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+
+          & > button {
+            width: 100%;
+            height: 48px; // Fixed button height
+            font-size: 14px; // Fixed button font size
+          }
+        }
+      }
+    }
+  }
+
+  .footer {
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.7rem;
+    text-align: center;
+    z-index: 1;
+  }
+}
+
+// Tablet styles - Minimal changes
+@media (max-width: 768px) {
+  .login-page {
+    padding: 20px; // Same padding as desktop
+    
+    .login-card {
+      max-width: 440px; // Same max width
+      
+      .card-content {
+        padding: 40px; // Same padding
+      }
+    }
+  }
+}
+
+// Mobile styles - Only essential adjustments
+@media (max-width: 600px) {
+  .login-page {
+    padding: 16px; // Slightly reduced but consistent
+    justify-content: center;
+    
+    .login-card {
+      max-width: 400px; // Slightly reduced but still substantial
+      margin-top: 0;
+      
+      .card-content {
+        padding: 32px; // Reduced but still spacious
+        
+        .card-header {
+          flex-direction: row; // Keep side-by-side layout
+          text-align: left;
+          gap: 0; // Remove gap
+          margin-bottom: 18px; // Same as desktop
+
+          .title {
+            font-size: 1.75rem; // Slightly smaller but still prominent
+          }
+          
+          .logo {
+            width: 65px; // Slightly smaller
+          }
+        }
+
+        .login-form {
+          .input-group {
+            margin-bottom: 20px; // Same spacing
+
+            .label {
+              font-size: 13px; // Same size
+            }
+
+            .password-field-wrapper {
+              height: 48px; // Same height
+              
+              .input-section {
+                .text-field-container {
+                  input {
+                    height: 46px; // Same height
+                    font-size: 14px; // Same font size
+
+                    // Placeholder font size
+                    &::placeholder {
+                      font-size: 0.8rem;
+                    }
+                  }
+                }
+              }
+              
+              .divider-line {
+                margin: 8px 0; // Reset margins
+                height: 32px; // Same height
+                margin-left: auto; // Push divider to the right
+              }
+              
+              .forgot-section {
+                min-width: 120px; // Same width
+                padding: 0 1.5rem; // Increased right padding
+                margin-left: auto; // Push forgot password to the right
+                
+                .forgot-link {
+                  font-size: 0.8rem; // Same size
+                }
+              }
+            }
+          }
+
+          .divider {
+            margin: 24px 0; // Same spacing
+          }
+
+          .button-wrapper {
+            & > button {
+              height: 48px; // Same height
+              font-size: 14px; // Same font size
+            }
+          }
+        }
+      }
+    }
+
+    .footer {
+      margin-top: 20px; // Same margin
+      font-size: 0.7rem; // Same size
+    }
+  }
+}
+
+// Small mobile styles - Only make necessary adjustments
+@media (max-width: 480px) {
+  .login-page {
+    padding: 12px;
+    
+    .login-card {
+      max-width: 380px;
+      
+      .card-content {
+        padding: 28px; // Slightly more reduced but still comfortable
+        
+        .card-header {
+          .title {
+            font-size: 1.6rem;
+          }
+          
+          .logo {
+            width: 50px;
+          }
+        }
+
+        .login-form {
+          .password-field-wrapper {
+            .divider-line {
+              margin: 6px 0; // Reset margins
+              margin-left: auto; // Push divider to the right
+            }
+
+            .forgot-section {
+              min-width: 110px; // Slightly smaller
+              padding: 0 1.2rem; // Slightly reduced but still right-aligned
+              margin-left: auto; // Push forgot password to the right
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Very small mobile styles
+@media (max-width: 360px) {
+  .login-page {
+    padding: 10px;
+    
+    .login-card {
+      max-width: 340px;
+      min-width: 300px;
+      
+      .card-content {
+        padding: 24px;
+        
+        .card-header {
+          .title {
+            font-size: 1.5rem;
+          }
+          
+          .logo {
+            width: 45px;
+          }
+        }
+
+        .login-form {
+          .password-field-wrapper {
+            .divider-line {
+              margin: 6px 0; // Reset margins
+              margin-left: auto; // Push divider to the right
+            }
+
+            .forgot-section {
+              min-width: 100px;
+              padding: 0 1rem; // Further reduced but still right-aligned
+              margin-left: auto; // Push forgot password to the right
+              
+              .forgot-link {
+                font-size: 0.75rem;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .footer {
+      font-size: 0.65rem;
+    }
+  }
+}
+
+// Landscape mode - Only adjust when absolutely necessary
+@media (max-height: 500px) and (orientation: landscape) {
+  .login-page {
+    padding: 10px;
+    justify-content: flex-start;
+    min-height: auto;
+    
+    .login-card {
+      margin-top: 1rem;
+      max-width: 400px;
+      
+      .card-content {
+        padding: 20px;
+        
+        .card-header {
+          margin-bottom: 16px;
+          
+          .title {
+            font-size: 1.5rem;
+          }
+          
+          .logo {
+            width: 45px;
+          }
+        }
+
+        .login-form {
+          .input-group {
+            margin-bottom: 16px;
+            
+            .password-field-wrapper {
+              height: 44px;
+              
+              .input-section {
+                .text-field-container {
+                  input {
+                    height: 42px;
+
+                    // Placeholder font size
+                    &::placeholder {
+                      font-size: 0.8rem;
+                    }
+                  }
+                }
+              }
+              
+              .divider-line {
+                margin: 6px 0; // Reset margins
+                margin-left: auto; // Push divider to the right
+                height: 30px;
+              }
+
+              .forgot-section {
+                padding: 0 1.2rem; // Adjusted for landscape
+                margin-left: auto; // Push forgot password to the right
+              }
+            }
+          }
+
+          .divider {
+            margin: 20px 0;
+          }
+
+          .button-wrapper {
+            & > button {
+              height: 44px;
+            }
+          }
+        }
+      }
+    }
+
+    .footer {
+      margin-top: 16px;
+    }
+  }
+}
